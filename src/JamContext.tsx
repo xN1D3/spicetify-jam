@@ -17,7 +17,7 @@ interface TrackInfo {
     duration?: number;
     addedBy?: { name: string; image: string };
 }
-export const CURRENT_JAM_VERSION = '1.7.3';
+export const CURRENT_JAM_VERSION = '1.7.4';
 export const CURRENT_PATCH = 0;
 
 export interface Member {
@@ -69,7 +69,7 @@ interface JamState {
     play: () => void; pause: () => void; next: () => void; prev: () => void;
 }
 
-// WebRTC ICE servers: Fast STUN + OpenRelay + Private VPS Relay Fallback
+// WebRTC ICE servers: Fast STUN + Metered Global + ExpressTURN Fallback
 const _ice = () => [
     // 1. Direct P2P STUN Hole-punching (Primary - zero relay overhead)
     { urls: 'stun:stun.l.google.com:19302' },
@@ -78,13 +78,15 @@ const _ice = () => [
     { urls: 'stun:stun.cloudflare.com:3478' },
     { urls: 'stun:stun.relay.metered.ca:80' },
 
-    // 2. OpenRelay Fallback
-    { urls: 'turn:openrelay.metered.ca:80?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' },
-    { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' },
+    // 2. Metered Global TURN Relay Fallback (UDP/TCP/TLS)
+    { urls: 'turn:global.relay.metered.ca:80', username: '4558994dd238811ed803d7a0', credential: 'mK0bgvj+PvkQM168' },
+    { urls: 'turn:global.relay.metered.ca:80?transport=tcp', username: '4558994dd238811ed803d7a0', credential: 'mK0bgvj+PvkQM168' },
+    { urls: 'turn:global.relay.metered.ca:443', username: '4558994dd238811ed803d7a0', credential: 'mK0bgvj+PvkQM168' },
+    { urls: 'turns:global.relay.metered.ca:443?transport=tcp', username: '4558994dd238811ed803d7a0', credential: 'mK0bgvj+PvkQM168' },
 
-    // 3. Dedicated VPS Fallback Relay (Resource-capped & lightweight)
-    { urls: 'turn:137.23.45.53:3478?transport=udp', username: 'spicetifyjam', credential: 'jamrelaypass2026' },
-    { urls: 'turn:137.23.45.53:3478?transport=tcp', username: 'spicetifyjam', credential: 'jamrelaypass2026' },
+    // 3. ExpressTURN Secondary Fallback (UDP/TCP)
+    { urls: 'turn:free.expressturn.com:3478?transport=udp', username: '000000002113113100', credential: 'tH2Ay2gmdyl1UxEuV5n79YUIvI0=' },
+    { urls: 'turn:free.expressturn.com:3478?transport=tcp', username: '000000002113113100', credential: 'tH2Ay2gmdyl1UxEuV5n79YUIvI0=' },
 ];
 const PEER_CONFIG = { config: { iceServers: _ice(), iceCandidatePoolSize: 10 }, debug: 0 };
 
