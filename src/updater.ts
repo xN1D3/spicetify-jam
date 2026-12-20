@@ -10,7 +10,7 @@ export const HOT_BUNDLE_KEY = 'spicetify_jam_hot_bundle';
 export const HOT_VERSION_KEY = 'spicetify_jam_hot_ver';
 export const HOT_PATCH_KEY = 'spicetify_jam_hot_patch';
 
-export const CURRENT_BUILD_VERSION = '1.7.7';
+export const CURRENT_BUILD_VERSION = '1.7.8';
 export const CURRENT_BUILD_PATCH = 0;
 
 /**
@@ -102,8 +102,11 @@ export async function checkForAutoUpdate(onSuccess?: (newVer: string) => void): 
                 localStorage.setItem(HOT_PATCH_KEY, String(remotePatch));
 
                 console.log(`[Jam AutoUpdater] Successfully updated cache to v${remoteVer} (patch ${remotePatch})`);
+                try {
+                    window.dispatchEvent(new CustomEvent('jam:update-available', { detail: { version: remoteVer, patch: remotePatch } }));
+                } catch (_) {}
                 if (window.Spicetify?.showNotification) {
-                    window.Spicetify.showNotification(`✨ Spicetify Jam v${remoteVer} ready! Tap update banner or restart Spotify.`);
+                    window.Spicetify.showNotification(`Spicetify Jam v${remoteVer} ready! Click Update to reload Spotify.`);
                 }
                 if (onSuccess) onSuccess(remoteVer);
                 return true;

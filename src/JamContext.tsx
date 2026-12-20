@@ -17,7 +17,7 @@ interface TrackInfo {
     duration?: number;
     addedBy?: { name: string; image: string };
 }
-export const CURRENT_JAM_VERSION = '1.7.7';
+export const CURRENT_JAM_VERSION = '1.7.8';
 export const CURRENT_PATCH = 0;
 
 export interface Member {
@@ -756,6 +756,18 @@ export const JamProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         userPromise.current = fetchUserAsync();
         userPromise.current.then(u => { cachedUser.current = u; });
 
+        const onUpdateReady = () => setUpdateAvailable(true);
+        window.addEventListener('jam:update-available', onUpdateReady);
+
+        // Immediately reveal Update button if background updater already cached a newer build
+        try {
+            const cachedVer = localStorage.getItem('spicetify_jam_hot_ver');
+            const cachedPatch = parseInt(localStorage.getItem('spicetify_jam_hot_patch') || '0', 10);
+            if (cachedVer && compareVersions(cachedVer, cachedPatch, CURRENT_JAM_VERSION, CURRENT_PATCH) > 0) {
+                setUpdateAvailable(true);
+            }
+        } catch { }
+
         const checkUpdate = async () => {
             try {
                 const autoUpdated = await checkForAutoUpdate((newVer) => {
@@ -780,6 +792,7 @@ export const JamProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         };
         checkUpdate();
         const cleanup = () => {
+            window.removeEventListener('jam:update-available', onUpdateReady);
             if (peerRef.current && !peerRef.current.destroyed) {
                 try { peerRef.current.destroy(); } catch { }
             }
