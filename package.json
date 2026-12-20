@@ -1,6 +1,6 @@
 {
   "name": "spicetify-jam",
-  "version": "1.7.6",
+  "version": "1.7.7",
   "private": true,
   "scripts": {
     "build": "spicetify-creator && spicetify-creator --out=dist --minify",
