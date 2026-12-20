@@ -263,19 +263,6 @@ const JamMenu: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     </div>
                 </div>
                 <div className="jam-body">
-                    {j.updateAvailable && (
-                        <div className="jam-error" style={{ background: 'rgba(29,185,84,0.12)', borderColor: 'rgba(29,185,84,0.3)', color: '#1db954', cursor: 'pointer', padding: '10px', borderRadius: '8px', marginBottom: '12px' }}
-                            onClick={() => {
-                                if ((j as any).applyUpdate) {
-                                    (j as any).applyUpdate();
-                                } else {
-                                    window.location.reload();
-                                }
-                            }}>
-                            <span>✨</span>
-                            <span style={{ fontSize: '12px', fontWeight: 700 }}>✨ Update Ready — click to reload Spotify</span>
-                        </div>
-                    )}
                     <div className="jam-hero">
                         <div className="jam-hero-icon">{I.jam}</div>
                         <h2 className="jam-hero-title">Host a Listening Session</h2>
@@ -312,12 +299,44 @@ const JamMenu: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                             onChange={handleCustomCodeChange}
                             spellCheck={false}
                         />
-                        <button
-                            className={`jam-btn ${j.savedSession ? 'outline' : 'green'} full`}
-                            onClick={() => j.startJam(customHostCode.trim() || undefined)}
-                        >
-                            {customHostCode.trim() ? `Start Jam as "${customHostCode.trim()}"` : 'Start a new Jam'}
-                        </button>
+                        <div style={{ display: 'flex', gap: 6, alignItems: 'stretch' }}>
+                            <button
+                                className={`jam-btn ${j.savedSession ? 'outline' : 'green'} full`}
+                                style={{ flex: 1, minWidth: 0 }}
+                                onClick={() => j.startJam(customHostCode.trim() || undefined)}
+                            >
+                                {customHostCode.trim() ? `Start Jam as "${customHostCode.trim()}"` : 'Start a new Jam'}
+                            </button>
+                            {j.updateAvailable && (
+                                <button
+                                    className="jam-btn"
+                                    title="Update Ready — click to reload Spotify"
+                                    style={{
+                                        flexShrink: 0,
+                                        background: 'rgba(29,185,84,0.14)',
+                                        border: '1px solid rgba(29,185,84,0.45)',
+                                        color: '#1db954',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: 6,
+                                        padding: '0 14px',
+                                        fontWeight: 700,
+                                        whiteSpace: 'nowrap',
+                                    }}
+                                    onClick={() => {
+                                        if ((j as any).applyUpdate) {
+                                            (j as any).applyUpdate();
+                                        } else {
+                                            window.location.reload();
+                                        }
+                                    }}
+                                >
+                                    {I.resume}
+                                    <span>Update</span>
+                                </button>
+                            )}
+                        </div>
                     </div>
 
                     <div className="jam-divider"><div className="jam-divider-line" /><span>or join one</span><div className="jam-divider-line" /></div>

@@ -17,7 +17,7 @@ interface TrackInfo {
     duration?: number;
     addedBy?: { name: string; image: string };
 }
-export const CURRENT_JAM_VERSION = '1.7.5';
+export const CURRENT_JAM_VERSION = '1.7.6';
 export const CURRENT_PATCH = 0;
 
 export interface Member {
